@@ -60,6 +60,12 @@ El alcance adicional procede de `anteproyecto.txt`; no modifica silenciosamente 
   no expone ni la contraseña ni el hash. Pruebas dirigidas de perfil y autenticación:
   **56 aprobadas en SQLite** (`test_profile.py`, `test_auth.py`).
 
+### Cierre RF-03 — 28/11/2026
+
+- La edición de nombre, teléfono y ciudad se conserva al consultar el perfil con
+  una sesión nueva. Backend SQLite: **48 pruebas aprobadas** en `test_profile.py`;
+  Flutter: **3 pruebas aprobadas** en `edit_profile_test.dart`.
+
 ### Avance de cierre — 29/10/2026
 
 - **Etapa 8, privacidad y acceso:** el listado público solo expone campañas
@@ -89,7 +95,7 @@ El alcance adicional procede de `anteproyecto.txt`; no modifica silenciosamente 
 |---|---|---|---|---|---|
 | RF-01 Registro de usuarios | Registrar datos válidos; rechazar tipos, nombres, correo, contraseña y consentimiento inválidos; impedir correo duplicado; almacenar hash y mostrar éxito/error. | CP-RF-01 | Parcial: validaciones incompletas. | Pendiente | 2 |
 | RF-02 Autenticación (Login) | Credenciales válidas generan JWT temporal; incorrectas no generan sesión y muestran error. | CP-RF-02 | Presente; tests backend existentes. | Pendiente ejecución frontend/backend | 2 / cierre |
-| RF-03 Perfil de usuario (Consulta y edición) | Editar nombre, teléfono y ciudad; guardar, consultar y recuperar los datos tras una nueva sesión. | CP-RF-03 | Parcial: ciudad ausente. | Pendiente | 2 |
+| RF-03 Perfil de usuario (Consulta y edición) | Editar nombre, teléfono y ciudad; guardar, consultar y recuperar los datos tras una nueva sesión. | CP-RF-03 | Implementado: actualización de perfil y persistencia de ciudad/nombres. | Completado; `test_profile.py`: 48 aprobadas en SQLite y `edit_profile_test.dart`: 3 aprobadas (28/11/2026). | 2 |
 | RF-04 Autorización y control de acceso por roles | Donante aporta/consulta; organizador administra sus campañas y avances; soporte revisa campañas/gestiona usuarios; peticiones autenticadas sin permiso reciben 403. | CP-RF-04 | Implementado: endpoints de soporte para listar, bloquear y desbloquear usuarios, invalidación de sesiones (token_version), auditoría y panel en Flutter. | Completado y probado; tareas Orca `task_b9796520c4bb` (RF-04) y suites pytest/Flutter | 6 / 8 |
 | RF-05 Creación de campañas | Crear con datos/meta/fecha válidos; estado pendiente; visitante y donante no consultan una campaña pendiente; creador y soporte sí. | CP-RF-05 | Implementado: creación en `en_verificacion`; listado y detalle respetan visibilidad por estado y rol. | Completado; `test_campaign_visibility.py`: 33 aprobadas en SQLite (28/11/2026). PostgreSQL no ejecutado. | 6 / 8 |
 | RF-06 Edición y administración de campañas | Creador edita datos permitidos; cuenta verificada protegida; eliminación rechazada con donaciones procesadas; otro organizador recibe 403. | CP-RF-06 | Implementado: formulario de edición, actualización descriptiva en tiempo real, bloqueo de cuenta verificada y validación de autoría. | Completado y probado; tareas `task_302c5fed6c2c` (RF-06) y suites backend/Flutter | 6 |
