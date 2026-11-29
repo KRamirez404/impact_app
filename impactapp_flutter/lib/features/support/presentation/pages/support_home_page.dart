@@ -775,6 +775,8 @@ class SupportHomePage extends GetView<SupportController> {
                   await SupportEvaluationDialog.show(
                     campaign.idCampania,
                     campaign.titulo,
+                    campaign.soportes,
+                    campaign.tipoAyudaRequerida == 'economica',
                   );
                   controller.loadData();
                 },

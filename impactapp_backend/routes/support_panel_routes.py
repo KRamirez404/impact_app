@@ -1,10 +1,15 @@
 from datetime import datetime
+from io import BytesIO
+from pathlib import Path
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, current_app, jsonify, request
 from flask_jwt_extended import get_jwt_identity, jwt_required
+from sqlalchemy.exc import SQLAlchemyError
+from werkzeug.datastructures import FileStorage
 
-from models import CAMPAÑA, NOTIFICACION_EMAIL, SOPORTE, USUARIO, db
+from models import ARCHIVO, CAMPAÑA, NOTIFICACION_EMAIL, SOPORTE, USUARIO, db
 from services.audit_service import registrar
+from services.file_service import is_allowed_file
 
 support_panel_bp = Blueprint("support_panel_bp", __name__, url_prefix="/api/support")
 
@@ -15,6 +20,38 @@ def _require_support_user():
     if user.rol != "soporte":
         return None, (jsonify({"error": "Acceso denegado"}), 403)
     return user, None
+
+
+def _documento_evidencia_valido(campaign, support_id):
+    support = SOPORTE.query.filter(
+        SOPORTE.id_soporte == support_id,
+        SOPORTE.id_campania == campaign.id_campania,
+        SOPORTE.tipo.in_(
+            ("documento_oficial", "certificado_institucional")
+        ),
+    ).first()
+    if support is None or not isinstance(support.url_o_ruta, str):
+        return None
+    if not support.url_o_ruta.startswith("/uploads/"):
+        return None
+    filename = support.url_o_ruta.removeprefix("/uploads/")
+    if not filename or Path(filename).name != filename or filename.startswith("."):
+        return None
+    if ARCHIVO.query.filter_by(
+        ruta=support.url_o_ruta,
+        id_usuario=campaign.id_creador,
+    ).first() is None:
+        return None
+    root = Path(current_app.root_path, current_app.config["UPLOAD_FOLDER"]).resolve()
+    path = (root / filename).resolve()
+    if not path.is_relative_to(root) or not path.is_file():
+        return None
+    try:
+        content = path.read_bytes()
+    except OSError:
+        return None
+    file = FileStorage(stream=BytesIO(content), filename=filename)
+    return support if is_allowed_file(file) else None
 
 
 @support_panel_bp.get("/summary")
@@ -122,20 +159,24 @@ def approve_campaign(campaign_id: int):
         return error
 
     campaign = CAMPAÑA.query.get_or_404(campaign_id)
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "Debe enviar un objeto JSON válido"}), 400
     note = (data.get("nota_revision") or data.get("nota") or "").strip()
 
     if campaign.eliminada:
         return jsonify({"error": "La campaña está eliminada"}), 400
 
-    has_document = SOPORTE.query.filter(
-        SOPORTE.id_campania == campaign.id_campania,
-        SOPORTE.tipo.in_(["documento_oficial", "certificado_institucional", "rut", "cedula"]),
-    ).first()
-    if has_document is None:
-        return jsonify(
-            {"error": "La campaña requiere un soporte de identidad/documento oficial antes de aprobarse"}
-        ), 400
+    support_id = data.get("id_soporte_verificado")
+    reviewed_support = None
+    if campaign.tipo_ayuda_requerida == "economica":
+        if data.get("confirmar_revision_manual") is not True:
+            return jsonify({"error": "Soporte debe confirmar la revisión manual del documento"}), 400
+        if type(support_id) is not int or support_id <= 0:
+            return jsonify({"error": "Debe seleccionar el documento de identidad revisado"}), 400
+        reviewed_support = _documento_evidencia_valido(campaign, support_id)
+        if reviewed_support is None:
+            return jsonify({"error": "El documento seleccionado no es una evidencia cargada y válida"}), 400
 
     campaign.estado = "activa"
     campaign.nota_revision = note or None
@@ -143,16 +184,27 @@ def approve_campaign(campaign_id: int):
     campaign.id_auditor = user.id_usuario
     for support in campaign.soportes:
         support.validado = True
-
-    db.session.commit()
+    audit_description = f"Campaña '{campaign.titulo}' aprobada por soporte"
+    if reviewed_support is not None:
+        audit_description += (
+            f"; id_soporte_verificado={reviewed_support.id_soporte}; "
+            "documento revisado manualmente; el sistema no autentica automáticamente "
+            "la validez oficial del documento"
+        )
     registrar(
         id_usuario=user.id_usuario,
         accion="CAMPAÑA_APROBADA",
-        descripcion=f"Campaña '{campaign.titulo}' aprobada por soporte",
+        descripcion=audit_description,
         entidad="CAMPAÑA",
         id_entidad=campaign.id_campania,
         direccion_ip=request.remote_addr,
+        confirmar=False,
     )
+    try:
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        return jsonify({"error": "No fue posible registrar la aprobación"}), 503
     return jsonify(campaign.to_dict(include_relations=True)), 200
 
 
@@ -178,7 +230,6 @@ def reject_campaign(campaign_id: int):
     for support in campaign.soportes:
         support.validado = False
 
-    db.session.commit()
     registrar(
         id_usuario=user.id_usuario,
         accion="CAMPAÑA_RECHAZADA",
@@ -186,7 +237,13 @@ def reject_campaign(campaign_id: int):
         entidad="CAMPAÑA",
         id_entidad=campaign.id_campania,
         direccion_ip=request.remote_addr,
+        confirmar=False,
     )
+    try:
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        return jsonify({"error": "No fue posible registrar el rechazo"}), 503
     return jsonify(campaign.to_dict(include_relations=True)), 200
 
 
@@ -212,7 +269,6 @@ def invalidate_campaign(campaign_id: int):
     campaign.id_eliminador = user.id_usuario
     for support in campaign.soportes:
         support.validado = False
-    db.session.commit()
     registrar(
         id_usuario=user.id_usuario,
         accion="CAMPAÑA_INVALIDADA",
@@ -220,7 +276,13 @@ def invalidate_campaign(campaign_id: int):
         entidad="CAMPAÑA",
         id_entidad=campaign.id_campania,
         direccion_ip=request.remote_addr,
+        confirmar=False,
     )
+    try:
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        return jsonify({"error": "No fue posible registrar la invalidación"}), 503
     return jsonify(campaign.to_dict(include_relations=True)), 200
 
 
@@ -244,7 +306,6 @@ def delete_campaign(campaign_id: int):
     campaign.motivo_eliminacion = motivo or None
     campaign.fecha_eliminacion = datetime.utcnow()
     campaign.id_eliminador = user.id_usuario
-    db.session.commit()
     registrar(
         id_usuario=user.id_usuario,
         accion="CAMPAÑA_ELIMINADA",
@@ -252,7 +313,13 @@ def delete_campaign(campaign_id: int):
         entidad="CAMPAÑA",
         id_entidad=campaign.id_campania,
         direccion_ip=request.remote_addr,
+        confirmar=False,
     )
+    try:
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        return jsonify({"error": "No fue posible registrar la eliminación"}), 503
     return jsonify(campaign.to_dict(include_relations=True)), 200
 
 
@@ -307,7 +374,6 @@ def restore_campaign(campaign_id: int):
     campaign.motivo_eliminacion = None
     campaign.fecha_eliminacion = None
     campaign.id_eliminador = None
-    db.session.commit()
     registrar(
         id_usuario=user.id_usuario,
         accion="CAMPAÑA_RESTAURADA",
@@ -315,5 +381,11 @@ def restore_campaign(campaign_id: int):
         entidad="CAMPAÑA",
         id_entidad=campaign.id_campania,
         direccion_ip=request.remote_addr,
+        confirmar=False,
     )
+    try:
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        return jsonify({"error": "No fue posible registrar la restauración"}), 503
     return jsonify(campaign.to_dict(include_relations=True)), 200

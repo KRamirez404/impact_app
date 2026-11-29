@@ -9,9 +9,16 @@ class SupportEvaluationDialog {
   static Future<EvaluationAction?> show(
     int campaignId,
     String titulo,
+    List<Map<String, dynamic>> supports,
+    bool requiresDocumentReview,
   ) {
     return Get.dialog<EvaluationAction>(
-      _EvaluationDialogContent(campaignId: campaignId, titulo: titulo),
+      _EvaluationDialogContent(
+        campaignId: campaignId,
+        titulo: titulo,
+        supports: supports,
+        requiresDocumentReview: requiresDocumentReview,
+      ),
       barrierDismissible: false,
     );
   }
@@ -20,10 +27,14 @@ class SupportEvaluationDialog {
 class _EvaluationDialogContent extends StatefulWidget {
   final int campaignId;
   final String titulo;
+  final List<Map<String, dynamic>> supports;
+  final bool requiresDocumentReview;
 
   const _EvaluationDialogContent({
     required this.campaignId,
     required this.titulo,
+    required this.supports,
+    required this.requiresDocumentReview,
   });
 
   @override
@@ -34,6 +45,15 @@ class _EvaluationDialogContent extends StatefulWidget {
 class _EvaluationDialogContentState extends State<_EvaluationDialogContent> {
   final _noteController = TextEditingController();
   EvaluationAction? _selectedAction;
+  int? _selectedSupportId;
+  bool _manualReviewConfirmed = false;
+
+  List<Map<String, dynamic>> get _documents => widget.supports.where((item) {
+        final url = item['url_o_ruta'];
+        return item['tipo'] == 'documento_oficial' &&
+            url is String &&
+            url.startsWith('/uploads/');
+      }).toList();
 
   @override
   void dispose() {
@@ -64,6 +84,37 @@ class _EvaluationDialogContentState extends State<_EvaluationDialogContent> {
             _buildActionSection(),
             const SizedBox(height: 16),
             _buildNotesSection(),
+            if (widget.requiresDocumentReview) ...[
+              const SizedBox(height: 16),
+              DropdownButtonFormField<int>(
+                value: _selectedSupportId,
+                decoration: const InputDecoration(
+                  labelText: 'Documento cargado revisado',
+                ),
+                items: _documents.map((document) {
+                  final id = document['id_soporte'];
+                  return DropdownMenuItem<int>(
+                    value: id is int ? id : null,
+                    child: Text(
+                      (document['descripcion'] as String?) ??
+                          'Documento $id',
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  );
+                }).where((item) => item.value != null).toList(),
+                onChanged: (value) => setState(() => _selectedSupportId = value),
+              ),
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                value: _manualReviewConfirmed,
+                onChanged: (value) => setState(
+                  () => _manualReviewConfirmed = value ?? false,
+                ),
+                title: const Text(
+                  'Confirmo que revisé manualmente el documento. La aplicación no autentica documentos oficiales.',
+                ),
+              ),
+            ],
             const SizedBox(height: 20),
             _buildFooter(controller),
           ],
@@ -343,11 +394,26 @@ class _EvaluationDialogContentState extends State<_EvaluationDialogContent> {
       return;
     }
 
+    if (_selectedAction == EvaluationAction.approve &&
+        widget.requiresDocumentReview &&
+        (_selectedSupportId == null || !_manualReviewConfirmed)) {
+      Get.snackbar(
+        'Revisión requerida',
+        'Selecciona el documento y confirma la revisión manual',
+      );
+      return;
+    }
+
     Get.back();
 
     switch (_selectedAction!) {
       case EvaluationAction.approve:
-        await controller.approve(widget.campaignId);
+        await controller.approve(
+          widget.campaignId,
+          supportId: _selectedSupportId,
+          manualReviewConfirmed: _manualReviewConfirmed,
+          note: note,
+        );
         break;
       case EvaluationAction.requestInfo:
         final fullNote =

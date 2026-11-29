@@ -44,7 +44,10 @@ def _create_campaign(client):
     return correo, token, response.get_json()["id_campania"]
 
 
-def test_public_campaigns_do_not_expose_private_data(client):
+def test_public_campaigns_do_not_expose_private_data(client, monkeypatch, tmp_path):
+    monkeypatch.setitem(app.config, "UPLOAD_FOLDER", str(tmp_path))
+    from test_uploads import PDF
+
     _, owner_token, campaign_id = _create_campaign(client)
     support_token = get_support_token(client)
     support = client.post(
@@ -52,13 +55,17 @@ def test_public_campaigns_do_not_expose_private_data(client):
         data={
             "id_campania": campaign_id,
             "tipo": "documento_oficial",
-            "url_o_ruta": "https://documentos.example/privado.pdf",
+            "file": (BytesIO(PDF), "privado.pdf", "application/pdf"),
         },
         headers={"Authorization": f"Bearer {owner_token}"},
     )
     assert support.status_code == 201
     approve = client.post(
         f"/api/support/campaigns/{campaign_id}/approve",
+        json={
+            "id_soporte_verificado": support.get_json()["id_soporte"],
+            "confirmar_revision_manual": True,
+        },
         headers={"Authorization": f"Bearer {support_token}"},
     )
     assert approve.status_code == 200

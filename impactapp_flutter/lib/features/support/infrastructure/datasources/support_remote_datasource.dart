@@ -35,8 +35,20 @@ class SupportRemoteDataSource {
     return _safeCampaignList(response.data);
   }
 
-  Future<void> approve(int campaignId) async {
-    await _dio.post(ApiConstants.supportApprove(campaignId));
+  Future<void> approve(
+    int campaignId, {
+    int? supportId,
+    required bool manualReviewConfirmed,
+    String? note,
+  }) async {
+    await _dio.post(
+      ApiConstants.supportApprove(campaignId),
+      data: {
+        'id_soporte_verificado': supportId,
+        'confirmar_revision_manual': manualReviewConfirmed,
+        'nota_revision': note,
+      },
+    );
   }
 
   Future<void> reject(int campaignId, String note) async {

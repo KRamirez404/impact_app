@@ -711,7 +711,12 @@ class _SupportCampaignDetailPageState extends State<SupportCampaignDetailPage> {
             onPressed: () async {
               final c = controller.campaignDetail.value;
               if (c == null) return;
-              await SupportEvaluationDialog.show(_id, c.titulo);
+              await SupportEvaluationDialog.show(
+                _id,
+                c.titulo,
+                c.soportes,
+                c.tipoAyudaRequerida == 'economica',
+              );
               Get.offAllNamed(AppRoutes.supportHome);
             },
             style: ElevatedButton.styleFrom(

@@ -229,10 +229,20 @@ class SupportController extends GetxController with WidgetsBindingObserver {
     }
   }
 
-  Future<void> approve(int id) async {
+  Future<void> approve(
+    int id, {
+    int? supportId,
+    required bool manualReviewConfirmed,
+    String? note,
+  }) async {
     try {
       isLoading.value = true;
-      await approveCampaignUseCase(id);
+      await approveCampaignUseCase(
+        id,
+        supportId: supportId,
+        manualReviewConfirmed: manualReviewConfirmed,
+        note: note,
+      );
       Get.snackbar('Éxito', 'Campaña aprobada');
       await loadData();
     } catch (e) {

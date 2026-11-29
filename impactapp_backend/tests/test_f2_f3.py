@@ -1,6 +1,10 @@
 import uuid
+from io import BytesIO
 
+from app import app
 from conftest import get_support_token, get_token, register_user
+from models import db
+from test_uploads import PDF
 
 
 def _new_email(prefix):
@@ -22,7 +26,8 @@ def _campaign_payload(tipo="economica"):
 
 def _create_economic_campaign(client):
     correo = _new_email("org")
-    register_user(client, rol="organizador", correo=correo)
+    registered = register_user(client, rol="organizador", correo=correo)
+    user_id = registered.get_json()["user"]["id_usuario"]
     org_token = get_token(client, correo)
     resp = client.post(
         "/api/campaigns", json=_campaign_payload(),
@@ -55,7 +60,40 @@ def test_delete_me_anonymizes_account(client):
     assert login.status_code == 401
 
 
-def test_approve_economic_campaign_requires_document(client):
+def test_delete_me_clears_social_identifiers_and_preserves_consent_history(client):
+    from models import USUARIO
+
+    correo = _new_email("del_social")
+    registered = register_user(client, rol="organizador", correo=correo)
+    user_id = registered.get_json()["user"]["id_usuario"]
+    token = get_token(client, correo)
+    client.put(
+        "/api/auth/me",
+        headers={"Authorization": f"Bearer {token}"},
+        json={
+            "instagram_url": "https://instagram.com/identificador",
+            "facebook_url": "https://facebook.com/identificador",
+            "tiktok_url": "https://tiktok.com/@identificador",
+            "redes_sociales": {"sitio_web": "https://identificador.example"},
+        },
+    )
+
+    response = client.delete("/api/auth/me", headers={"Authorization": f"Bearer {token}"})
+
+    assert response.status_code == 200
+    with client.application.app_context():
+        user = db.session.get(USUARIO, user_id)
+        assert user is not None
+        assert user.instagram_url is None
+        assert user.facebook_url is None
+        assert user.tiktok_url is None
+        assert user.redes_sociales == {}
+        assert user.acepta_tratamiento is True
+        assert user.fecha_aceptacion is not None
+
+
+def test_approve_economic_campaign_requires_document(client, monkeypatch, tmp_path):
+    monkeypatch.setitem(app.config, "UPLOAD_FOLDER", str(tmp_path))
     _, org_token, campaign_id = _create_economic_campaign(client)
     admin_token = get_support_token(client)
 
@@ -72,8 +110,8 @@ def test_approve_economic_campaign_requires_document(client):
         data={
             "id_campania": campaign_id,
             "tipo": "documento_oficial",
-            "descripcion": "RUT del organizador",
-            "url_o_ruta": "https://ejemplo.org/rut.pdf",
+            "descripcion": "Documento oficial del organizador",
+            "file": (BytesIO(PDF), "identidad.pdf", "application/pdf"),
         },
         headers={"Authorization": f"Bearer {org_token}"},
     )
@@ -81,14 +119,85 @@ def test_approve_economic_campaign_requires_document(client):
 
     resp = client.post(
         f"/api/support/campaigns/{campaign_id}/approve",
-        json={"nota": "aprobada"},
+        json={
+            "nota": "Documento revisado manualmente",
+            "id_soporte_verificado": support.get_json()["id_soporte"],
+            "confirmar_revision_manual": True,
+        },
         headers={"Authorization": f"Bearer {admin_token}"},
     )
     assert resp.status_code == 200
     assert resp.get_json()["estado"] == "activa"
+    from models import AUDITORIA
+    with app.app_context():
+        audit = AUDITORIA.query.filter_by(accion="CAMPAÑA_APROBADA", id_entidad=campaign_id).one()
+        assert audit.id_usuario is not None
+        assert audit.direccion_ip
+        assert "id_soporte_verificado" in audit.descripcion
+        assert "no autentica automáticamente" in audit.descripcion.lower()
 
 
-def test_approve_non_economic_campaign_requires_document(client):
+def test_approve_economic_campaign_rejects_url_without_uploaded_evidence(client):
+    _, org_token, campaign_id = _create_economic_campaign(client)
+    admin_token = get_support_token(client)
+    support = client.post(
+        "/api/supports",
+        data={
+            "id_campania": campaign_id,
+            "tipo": "documento_oficial",
+            "url_o_ruta": "https://ejemplo.org/identidad.pdf",
+        },
+        headers={"Authorization": f"Bearer {org_token}"},
+    )
+    assert support.status_code == 201
+
+    response = client.post(
+        f"/api/support/campaigns/{campaign_id}/approve",
+        json={
+            "id_soporte_verificado": support.get_json()["id_soporte"],
+            "confirmar_revision_manual": True,
+        },
+        headers={"Authorization": f"Bearer {admin_token}"},
+    )
+
+    assert response.status_code == 400
+    assert "evidencia" in response.get_json()["error"].lower()
+    from models import AUDITORIA, CAMPAÑA
+    with app.app_context():
+        campaign = db.session.get(CAMPAÑA, campaign_id)
+        assert campaign.estado == "en_verificacion"
+        assert AUDITORIA.query.filter_by(accion="CAMPAÑA_APROBADA", id_entidad=campaign_id).count() == 0
+
+
+def test_approve_economic_campaign_requires_explicit_manual_review(client, monkeypatch, tmp_path):
+    monkeypatch.setitem(app.config, "UPLOAD_FOLDER", str(tmp_path))
+    _, org_token, campaign_id = _create_economic_campaign(client)
+    admin_token = get_support_token(client)
+    support = client.post(
+        "/api/supports",
+        data={
+            "id_campania": campaign_id,
+            "tipo": "documento_oficial",
+            "file": (BytesIO(PDF), "identidad.pdf", "application/pdf"),
+        },
+        headers={"Authorization": f"Bearer {org_token}"},
+    )
+    assert support.status_code == 201
+
+    response = client.post(
+        f"/api/support/campaigns/{campaign_id}/approve",
+        json={"id_soporte_verificado": support.get_json()["id_soporte"]},
+        headers={"Authorization": f"Bearer {admin_token}"},
+    )
+
+    assert response.status_code == 400
+    from models import AUDITORIA, CAMPAÑA
+    with app.app_context():
+        assert db.session.get(CAMPAÑA, campaign_id).estado == "en_verificacion"
+        assert AUDITORIA.query.filter_by(accion="CAMPAÑA_APROBADA", id_entidad=campaign_id).count() == 0
+
+
+def test_approve_non_economic_campaign_does_not_require_identity_document(client):
     correo = _new_email("org")
     register_user(client, rol="organizador", correo=correo)
     org_token = get_token(client, correo)
@@ -101,28 +210,33 @@ def test_approve_non_economic_campaign_requires_document(client):
 
     resp = client.post(
         f"/api/support/campaigns/{campaign_id}/approve",
-        json={"nota": "aprobada"},
+        json={"nota": "Campaña no económica"},
         headers={"Authorization": f"Bearer {admin_token}"},
     )
-    assert resp.status_code == 400
-    assert "documento" in resp.get_json()["error"].lower()
+    assert resp.status_code == 200
+    assert resp.get_json()["estado"] == "activa"
 
 
-def test_bank_account_locked_after_approval(client):
+def test_bank_account_locked_after_approval(client, monkeypatch, tmp_path):
+    monkeypatch.setitem(app.config, "UPLOAD_FOLDER", str(tmp_path))
     correo, org_token, campaign_id = _create_economic_campaign(client)
     admin_token = get_support_token(client)
-    client.post(
+    support = client.post(
         "/api/supports",
         data={
             "id_campania": campaign_id,
             "tipo": "documento_oficial",
-            "url_o_ruta": "https://ejemplo.org/rut.pdf",
+            "file": (BytesIO(PDF), "identidad.pdf", "application/pdf"),
         },
         headers={"Authorization": f"Bearer {org_token}"},
     )
     client.post(
         f"/api/support/campaigns/{campaign_id}/approve",
-        json={"nota": "ok"},
+        json={
+            "nota": "ok",
+            "id_soporte_verificado": support.get_json()["id_soporte"],
+            "confirmar_revision_manual": True,
+        },
         headers={"Authorization": f"Bearer {admin_token}"},
     )
 
@@ -273,4 +387,3 @@ def test_non_support_cannot_delete_campaign(client):
         headers={"Authorization": f"Bearer {org_token}"},
     )
     assert resp.status_code == 403
-

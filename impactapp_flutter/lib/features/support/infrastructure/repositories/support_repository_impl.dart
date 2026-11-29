@@ -19,8 +19,18 @@ class SupportRepositoryImpl implements SupportRepository {
   }
 
   @override
-  Future<void> approve(int campaignId) {
-    return dataSource.approve(campaignId);
+  Future<void> approve(
+    int campaignId, {
+    int? supportId,
+    required bool manualReviewConfirmed,
+    String? note,
+  }) {
+    return dataSource.approve(
+      campaignId,
+      supportId: supportId,
+      manualReviewConfirmed: manualReviewConfirmed,
+      note: note,
+    );
   }
 
   @override

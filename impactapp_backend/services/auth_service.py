@@ -195,6 +195,10 @@ def anonymize_user(user: USUARIO) -> USUARIO:
     user.telefono = None
     user.id_ciudad = None
     user.biografia = None
+    user.instagram_url = None
+    user.facebook_url = None
+    user.tiktok_url = None
+    user.redes_sociales = {}
     user.foto_perfil = None
     user.estado = "bloqueado"
     user.token_version = int(user.token_version or 0) + 1

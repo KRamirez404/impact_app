@@ -3,6 +3,7 @@ from datetime import datetime
 from flask import Blueprint, jsonify, request
 from flask_jwt_extended import get_jwt_identity, jwt_required
 from sqlalchemy.orm import joinedload, selectinload
+from sqlalchemy.exc import SQLAlchemyError
 
 from models import CAMPAÑA, CATEGORIA, CIUDAD, DONACION, REACCION, db
 from services.audit_service import registrar
@@ -147,7 +148,7 @@ def create_campaign():
         porcentaje_avance=0,
     )
     db.session.add(campaign)
-    db.session.commit()
+    db.session.flush()
     registrar(
         id_usuario=int(get_jwt_identity()),
         accion="CAMPAÑA_CREADA",
@@ -155,7 +156,13 @@ def create_campaign():
         entidad="CAMPAÑA",
         id_entidad=campaign.id_campania,
         direccion_ip=request.remote_addr,
+        confirmar=False,
     )
+    try:
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        return jsonify({"error": "No fue posible registrar la campaña"}), 503
     organizador = current_user()
     notification_service.registrar_y_enviar(
         "campania_creada", organizador.correo,
@@ -271,15 +278,16 @@ def update_campaign(campaign_id: int):
             return jsonify({"error": "No se puede cambiar la cuenta de recaudo de una campaña aprobada"}), 400
         new_account = str(data["cuenta_recaudo"] or "").strip() or None
         if new_account != campaign.cuenta_recaudo:
+            campaign.cuenta_recaudo = new_account
             registrar(
                 id_usuario=user_id,
                 accion="CAMBIO_CUENTA_RECAUDO",
-                descripcion=f"Cuenta de recaudo actualizada de '{campaign.cuenta_recaudo or ''}' a '{new_account or ''}'",
+                descripcion="Cuenta de recaudo actualizada",
                 entidad="CAMPAÑA",
                 id_entidad=campaign.id_campania,
                 direccion_ip=request.remote_addr,
+                confirmar=False,
             )
-            campaign.cuenta_recaudo = new_account
 
     for field in [
         "titulo",
@@ -297,7 +305,11 @@ def update_campaign(campaign_id: int):
         except (ValueError, TypeError):
             return jsonify({"error": "fecha_fin debe tener el formato YYYY-MM-DD"}), 400
 
-    db.session.commit()
+    try:
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        return jsonify({"error": "No fue posible guardar los cambios de la campaña"}), 503
     return jsonify(campaign.to_dict(include_relations=True)), 200
 
 

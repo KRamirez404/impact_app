@@ -1,5 +1,7 @@
 from datetime import datetime
 
+from sqlalchemy import event
+
 from . import db
 
 
@@ -28,3 +30,13 @@ class AUDITORIA(db.Model):
             "direccion_ip": self.direccion_ip,
             "fecha": self.fecha.isoformat(),
         }
+
+
+@event.listens_for(AUDITORIA, "before_update")
+def _impedir_actualizacion_auditoria(_mapper, _connection, _target):
+    raise ValueError("Los registros de auditoría son inmutables")
+
+
+@event.listens_for(AUDITORIA, "before_delete")
+def _impedir_eliminacion_auditoria(_mapper, _connection, _target):
+    raise ValueError("Los registros de auditoría son inmutables")

@@ -8,6 +8,7 @@ ejecutado contra la base de desarrollo ni contra la base activa.
 1. `20261022_01_financial_assignments.sql`
 2. `20261022_02_transfers.sql`
 3. `20261104_03_bank_movement.sql`
+4. `20261110_01_auditoria_append_only.sql`
 
 La primera crea las tablas de asignaciones financieras que el backend ya modela y
 que son prerrequisito para el doble control. La segunda crea las cuatro tablas de
@@ -92,3 +93,9 @@ Las migraciones son aditivas y no modifican `CAMPAÑA.cuenta_recaudo`, `DONACION
 datos existentes. El rollback previsto es restaurar el backup verificado; no se
 incluye un `DROP` automático. Cualquier eliminación de tablas o datos requiere una
 decisión explícita y un backup restaurado.
+
+La migración `20261110_01_auditoria_append_only.sql` protege las filas existentes
+de `AUDITORIA` contra `UPDATE`, `DELETE` y `TRUNCATE`; no elimina ni reescribe
+registros históricos. Debe revisarse y aplicarse de forma explícita en PostgreSQL,
+después de confirmar permisos para crear funciones y triggers. No se ejecuta en el
+arranque de la aplicación.
