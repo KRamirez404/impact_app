@@ -3,6 +3,7 @@ import '../entities/city_entity.dart';
 
 abstract class AuthRepository {
   Future<String> login(String correo, String contrasena);
+  Future<void> requestPasswordReset(String correo);
   Future<UserEntity> register({
     required String nombre,
     required String apellido,

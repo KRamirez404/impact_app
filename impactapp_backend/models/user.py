@@ -45,6 +45,8 @@ class USUARIO(db.Model):
     token_version = db.Column(
         db.Integer, default=0, server_default="0", nullable=False
     )
+    password_reset_token_hash = db.Column(db.String(64), nullable=True)
+    password_reset_token_expira = db.Column(db.DateTime, nullable=True)
 
     campañas = db.relationship(
         "CAMPAÑA",

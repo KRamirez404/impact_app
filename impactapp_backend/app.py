@@ -175,6 +175,16 @@ def ensure_user_schema():
             text('ALTER TABLE "USUARIO" ADD COLUMN token_version INTEGER NOT NULL DEFAULT 0')
         )
         db.session.commit()
+    if "password_reset_token_hash" not in columns:
+        db.session.execute(
+            text('ALTER TABLE "USUARIO" ADD COLUMN password_reset_token_hash VARCHAR(64)')
+        )
+        db.session.commit()
+    if "password_reset_token_expira" not in columns:
+        db.session.execute(
+            text('ALTER TABLE "USUARIO" ADD COLUMN password_reset_token_expira TIMESTAMP')
+        )
+        db.session.commit()
 
 
 def ensure_campaign_schema():

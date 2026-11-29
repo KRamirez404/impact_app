@@ -25,6 +25,7 @@ ESTADOS = ("pendiente", "enviado", "fallido")
 
 TIPOS = (
     "bienvenida",
+    "recuperar_contrasena",
     "campania_creada",
     "donacion_especie",
     "donacion_pendiente",
@@ -120,7 +121,17 @@ def construir(tipo, contexto):
         ("Referencia", referencia),
     ]
 
-    if tipo == "bienvenida":
+    if tipo == "recuperar_contrasena":
+        asunto = "Restablece tu contraseña de ImpactApp"
+        enlace = _texto(contexto.get("enlace"), 1000)
+        parrafos = [
+            _saludo(contexto),
+            "Recibimos una solicitud para cambiar la contraseña de tu cuenta.",
+            f"Usa este enlace para elegir una nueva contraseña: {enlace}",
+            "El enlace vence en 30 minutos y solo puede usarse una vez. Si no solicitaste el cambio, ignora este correo.",
+        ]
+        detalle = []
+    elif tipo == "bienvenida":
         asunto = "Bienvenido a ImpactApp"
         parrafos = [
             _saludo(contexto),
@@ -221,6 +232,11 @@ def construir(tipo, contexto):
         fecha = fecha.strftime("%d/%m/%Y %H:%M UTC")
     detalle.append(("Fecha", _texto(fecha, 40)))
     texto, cuerpo_html = _cuerpo(asunto, parrafos, detalle)
+    if tipo == "recuperar_contrasena":
+        enlace = html.escape(_texto(contexto.get("enlace"), 1000), quote=True)
+        cuerpo_html = cuerpo_html.replace(
+            enlace, f'<a href="{enlace}">Restablecer contraseña</a>'
+        )
     return asunto, texto, cuerpo_html
 
 

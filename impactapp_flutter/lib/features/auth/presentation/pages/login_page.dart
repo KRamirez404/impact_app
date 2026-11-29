@@ -142,6 +142,15 @@ class LoginPage extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Obx(
+          () => Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: controller.isLoading.value ? null : _showPasswordReset,
+              child: const Text('¿Olvidaste tu contraseña?'),
+            ),
+          ),
+        ),
+        Obx(
           () => CustomTextField(
             controller: _passCtrl,
             label: 'Contraseña',
@@ -179,6 +188,55 @@ class LoginPage extends StatelessWidget {
     if (_formKey.currentState!.validate()) {
       controller.login(_emailCtrl.text.trim(), _passCtrl.text.trim());
     }
+  }
+
+  void _showPasswordReset() {
+    final correoCtrl = TextEditingController(text: _emailCtrl.text.trim());
+    final formKey = GlobalKey<FormState>();
+    Get.dialog(
+      AlertDialog(
+        title: const Text('Recuperar contraseña'),
+        content: Form(
+          key: formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'Te enviaremos un enlace para crear una nueva contraseña.',
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: correoCtrl,
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(
+                  labelText: 'Correo electrónico',
+                ),
+                validator: Validators.email,
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(),
+            child: const Text('Cancelar'),
+          ),
+          Obx(
+            () => TextButton(
+              onPressed: controller.isLoading.value
+                  ? null
+                  : () {
+                      if (formKey.currentState!.validate()) {
+                        Get.back();
+                        controller.requestPasswordReset(correoCtrl.text.trim());
+                      }
+                    },
+              child: const Text('Enviar enlace'),
+            ),
+          ),
+        ],
+      ),
+    ).then((_) => correoCtrl.dispose());
   }
 
   Widget _buildRegisterLink() {

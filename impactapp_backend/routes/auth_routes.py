@@ -1,4 +1,8 @@
-from flask import Blueprint, jsonify, request
+import hashlib
+import secrets
+from datetime import datetime, timedelta
+
+from flask import Blueprint, current_app, jsonify, render_template_string, request
 from flask_jwt_extended import get_jwt_identity, jwt_required
 from sqlalchemy.exc import IntegrityError
 
@@ -13,6 +17,9 @@ from services.auth_service import (
     login_user,
     register_user,
     update_user_profile,
+    hash_password,
+    validate_email,
+    validate_password,
 )
 
 auth_bp = Blueprint("auth_bp", __name__, url_prefix="/api/auth")
@@ -103,6 +110,151 @@ def login():
         return jsonify({"access_token": token, "user": user.to_dict()}), 200
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 401
+
+
+@auth_bp.post("/password-reset")
+def request_password_reset():
+    retry_after = enforce(
+        f"password-reset:{client_ip()}",
+        "RATE_LIMIT_PASSWORD_RESET_ATTEMPTS",
+        "RATE_LIMIT_PASSWORD_RESET_WINDOW",
+    )
+    if retry_after:
+        return too_many_requests(retry_after)
+    try:
+        correo = validate_email(_json_object().get("correo"))
+    except ValueError:
+        return jsonify(
+            {
+                "message": (
+                    "Si el correo está registrado, recibirás un enlace para "
+                    "restablecer tu contraseña."
+                )
+            }
+        ), 202
+
+    user = USUARIO.query.filter_by(correo=correo, estado="activo").first()
+    if user:
+        token = secrets.token_urlsafe(32)
+        user.password_reset_token_hash = hashlib.sha256(token.encode()).hexdigest()
+        user.password_reset_token_expira = datetime.utcnow() + timedelta(minutes=30)
+        db.session.commit()
+        base_url = current_app.config.get("APP_PUBLIC_URL") or request.url_root.rstrip(
+            "/"
+        )
+        enlace = f"{base_url}/api/auth/password-reset?token={token}"
+        notification_service.registrar_y_enviar(
+            "recuperar_contrasena",
+            user.correo,
+            {"nombre": user.nombre, "enlace": enlace},
+            f"usuario:{user.id_usuario}:restablecer:{user.password_reset_token_hash[:16]}",
+            id_usuario=user.id_usuario,
+        )
+    return jsonify(
+        {
+            "message": (
+                "Si el correo está registrado, recibirás un enlace para "
+                "restablecer tu contraseña."
+            )
+        }
+    ), 202
+
+
+@auth_bp.get("/password-reset")
+def password_reset_page():
+    token = request.args.get("token", "")
+    user = _usuario_con_token_reset(token)
+    if user is None:
+        response = current_app.response_class(
+            render_template_string(
+                "<!doctype html><html lang='es'><meta charset='utf-8'>"
+                "<title>Enlace inválido</title><h1>Enlace inválido o vencido</h1>"
+                "<p>Solicita un nuevo enlace desde ImpactApp.</p></html>"
+            ),
+            status=400,
+            mimetype="text/html",
+        )
+    else:
+        response = current_app.response_class(
+            render_template_string(
+                """<!doctype html><html lang="es"><meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Restablecer contraseña</title>
+        <body style="font-family:Arial,sans-serif;max-width:420px;margin:48px auto;padding:16px">
+        <h1>Restablecer contraseña</h1>
+        <p>Elige una contraseña de al menos 8 caracteres, con una mayúscula y un número.</p>
+        <form id="reset-form">
+          <input type="hidden" name="token" value="{{ token }}">
+          <label>Nueva contraseña <input name="contrasena" type="password" required minlength="8"></label><br><br>
+          <label>Confirma la contraseña <input name="confirmar_contrasena" type="password" required minlength="8"></label><br><br>
+          <button type="submit">Guardar contraseña</button>
+        </form><p id="resultado" role="status"></p>
+        <script>
+        document.getElementById('reset-form').addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const data = Object.fromEntries(new FormData(event.target));
+          const response = await fetch('/api/auth/password-reset/confirm', {
+            method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)
+          });
+          const body = await response.json();
+          document.getElementById('resultado').textContent = body.message || body.error;
+          if (response.ok) event.target.remove();
+        });
+        </script></body></html>""",
+                token=token,
+            ),
+            mimetype="text/html",
+        )
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    return response
+
+
+def _usuario_con_token_reset(token):
+    if not isinstance(token, str) or not token or len(token) > 200:
+        return None
+    token_hash = hashlib.sha256(token.encode()).hexdigest()
+    user = USUARIO.query.filter_by(password_reset_token_hash=token_hash).first()
+    if (
+        user is None
+        or user.estado != "activo"
+        or user.password_reset_token_expira is None
+        or user.password_reset_token_expira <= datetime.utcnow()
+    ):
+        return None
+    return user
+
+
+@auth_bp.post("/password-reset/confirm")
+def confirm_password_reset():
+    try:
+        data = _json_object()
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+    token = data.get("token")
+    user = _usuario_con_token_reset(token)
+    if user is None:
+        return jsonify(
+            {"error": "El enlace es inválido o venció. Solicita uno nuevo."}
+        ), 400
+    contrasena = data.get("contrasena")
+    if not validate_password(contrasena):
+        return jsonify(
+            {
+                "error": (
+                    "La contraseña debe tener al menos 8 caracteres, "
+                    "una mayúscula y un número."
+                )
+            }
+        ), 400
+    if data.get("confirmar_contrasena") != contrasena:
+        return jsonify({"error": "Las contraseñas no coinciden."}), 400
+    user.contraseña_hash = hash_password(contrasena)
+    user.password_reset_token_hash = None
+    user.password_reset_token_expira = None
+    user.token_version = int(user.token_version or 0) + 1
+    db.session.commit()
+    return jsonify({"message": "Contraseña restablecida. Ya puedes iniciar sesión."}), 200
 
 
 @auth_bp.get("/me")

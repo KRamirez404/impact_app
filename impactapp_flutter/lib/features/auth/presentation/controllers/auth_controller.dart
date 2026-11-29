@@ -115,6 +115,20 @@ class AuthController extends GetxController {
     }
   }
 
+  Future<void> requestPasswordReset(String correo) async {
+    try {
+      isLoading.value = true;
+      await repository.requestPasswordReset(correo);
+      showSuccess(
+        'Si el correo está registrado, recibirás un enlace para restablecer tu contraseña.',
+      );
+    } catch (e) {
+      showError(friendlyError(e));
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
   Future<void> register({
     required String nombre,
     required String apellido,

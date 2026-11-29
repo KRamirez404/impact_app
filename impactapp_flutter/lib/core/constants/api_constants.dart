@@ -47,6 +47,7 @@ class ApiConstants {
   }
 
   static String get login => '$baseUrl/auth/login';
+  static String get passwordReset => '$baseUrl/auth/password-reset';
   static String get register => '$baseUrl/auth/register';
   static String get me => '$baseUrl/auth/me';
   static String get changeRole => '$baseUrl/auth/role';

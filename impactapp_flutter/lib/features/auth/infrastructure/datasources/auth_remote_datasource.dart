@@ -27,6 +27,10 @@ class AuthRemoteDataSource {
     );
   }
 
+  Future<void> requestPasswordReset(String correo) async {
+    await _dio.post(ApiConstants.passwordReset, data: {'correo': correo});
+  }
+
   Future<UserModel> register({
     required String nombre,
     required String apellido,
