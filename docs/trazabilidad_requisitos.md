@@ -43,6 +43,17 @@ El alcance adicional procede de `anteproyecto.txt`; no modifica silenciosamente 
   solo es accesible para el creador y soporte. No se ejecutó PostgreSQL para esta
   verificación.
 
+### Cierre funcional RF-08 — 28/11/2026
+
+- La aprobación de campañas económicas exige un documento oficial cargado y
+  confirmación de revisión manual por soporte; no se acepta una URL externa como
+  evidencia. Las campañas rechazadas quedan pausadas y no reciben donaciones
+  económicas ni en especie.
+- Verificación dirigida backend SQLite: **89 aprobadas** en
+  `test_campaign_visibility.py`, `test_f2_f3.py`, `test_security.py` y
+  `test_wompi_extra.py`. Flutter: **95 pruebas aprobadas**. No se verificó en
+  PostgreSQL ni en dispositivo.
+
 ### Avance de cierre — 29/10/2026
 
 - **Etapa 8, privacidad y acceso:** el listado público solo expone campañas
@@ -77,7 +88,7 @@ El alcance adicional procede de `anteproyecto.txt`; no modifica silenciosamente 
 | RF-05 Creación de campañas | Crear con datos/meta/fecha válidos; estado pendiente; visitante y donante no consultan una campaña pendiente; creador y soporte sí. | CP-RF-05 | Implementado: creación en `en_verificacion`; listado y detalle respetan visibilidad por estado y rol. | Completado; `test_campaign_visibility.py`: 33 aprobadas en SQLite (28/11/2026). PostgreSQL no ejecutado. | 6 / 8 |
 | RF-06 Edición y administración de campañas | Creador edita datos permitidos; cuenta verificada protegida; eliminación rechazada con donaciones procesadas; otro organizador recibe 403. | CP-RF-06 | Implementado: formulario de edición, actualización descriptiva en tiempo real, bloqueo de cuenta verificada y validación de autoría. | Completado y probado; tareas `task_302c5fed6c2c` (RF-06) y suites backend/Flutter | 6 |
 | RF-07 Búsqueda y filtrado de campañas | Buscar y filtrar campañas por ciudad, categoría o tipo de ayuda solicitada; el listado se actualiza de acuerdo con los filtros aplicados. | CP-RF-07 | Implementado: filtros de ciudad, categoría y tipo de ayuda. | Completado y probado; tarea de Orca `task_58bd9bebcc1a` | 4 |
-| RF-08 Validación de identidad y estado de verificación | Soporte revisa pendientes/documentos; económica sin documento no se aprueba; aprobación habilita publicación/aportes; rechazo no los habilita. | CP-RF-08 | Parcial: panel presente; revisión documental/acceso pendientes. | Pendiente | 6 / 8 |
+| RF-08 Validación de identidad y estado de verificación | Soporte revisa pendientes/documentos; económica sin documento no se aprueba; aprobación habilita publicación/aportes; rechazo no los habilita. | CP-RF-08 | Implementado: soporte selecciona evidencia cargada y confirma revisión manual; backend protege la aprobación económica y bloquea aportes a campañas rechazadas. | Completado funcionalmente; backend dirigido 89 aprobadas (SQLite) y Flutter 95 aprobadas (28/11/2026). PostgreSQL y dispositivo no verificados. | 6 / 8 |
 | RF-09 Registro de aportes monetarios | Mostrar cuenta solo tras aprobación; registrar transferencia y comprobante; validar; sumar una sola vez y asociar al historial. | CP-RF-09 | No implementa el flujo del PDF: actualmente Wompi. | Pendiente decisión D-01/D-02 | 9 |
 | RF-10 Registro de donaciones en especie | Seleccionar categoría (alimentos, ropa o medicamentos), monto estimado, descripción y punto de recolección asociado a la campaña; la donación queda documentada con categoría y punto de entrega. | CP-RF-10 | Implementado: categoría, monto estimado, punto de recolección y descripción en diálogo físico y backend. | Completado y probado; tarea de Orca `task_02e6c702640b` | 3 |
 | RF-11 Informe financiero y notificación | El organizador carga el informe financiero, se valida el formato MIME, queda disponible en la app y se envía correo a los donantes aportantes. | CP-RF-11 | Implementado: modelo INFORME_FINANCIERO, validación MIME (PDF/DOCX), autorización a donantes aportantes/organizador/soporte, protección de descargas, outbox NOTIFICACION_EMAIL idempotente y visualización/carga en Flutter. | Completado y probado; tarea Orca task_0ba7050bd744 (RF-11) y suites pytest/Flutter | 4 / 8 |

@@ -149,6 +149,43 @@ def test_checkout_inactive_campaign_returns_400(client, wompi_config):
     assert "activa" in resp.get_json()["error"].lower()
 
 
+def test_rejected_campaign_cannot_receive_economic_or_physical_donations(
+    client, wompi_config,
+):
+    _, organizer_token = _token(client, "organizador")
+    created = client.post(
+        "/api/campaigns",
+        json=_campaign_payload(),
+        headers={"Authorization": f"Bearer {organizer_token}"},
+    )
+    campaign_id = created.get_json()["id_campania"]
+    support_token = get_support_token(client)
+    rejected = client.post(
+        f"/api/support/campaigns/{campaign_id}/reject",
+        json={"nota_revision": "La evidencia no cumple los requisitos"},
+        headers={"Authorization": f"Bearer {support_token}"},
+    )
+    assert rejected.status_code == 200
+    assert rejected.get_json()["estado"] == "pausada"
+
+    _, donor_token = _token(client, "donante")
+    checkout = _checkout(client, donor_token, campaign_id=campaign_id)
+    physical_donation = client.post(
+        "/api/donations",
+        json={
+            "id_campania": campaign_id,
+            "tipo": "alimentos",
+            "descripcion": "Aporte de prueba",
+        },
+        headers={"Authorization": f"Bearer {donor_token}"},
+    )
+
+    assert checkout.status_code == 400
+    assert physical_donation.status_code == 404
+    with app.app_context():
+        assert DONACION.query.filter_by(id_campania=campaign_id).count() == 0
+
+
 def test_checkout_missing_campaign_field(client, wompi_config):
     _, token = _token(client)
     resp = client.post(
