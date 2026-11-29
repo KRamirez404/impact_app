@@ -1,3 +1,4 @@
+import json
 import os
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -39,21 +40,36 @@ def seed_database():
     if legacy_state_fix.rowcount:
         db.session.commit()
 
-    if CIUDAD.query.count() == 0:
-        ciudades = [
-            ("Bogotá", "Cundinamarca"),
-            ("Medellín", "Antioquia"),
-            ("Cali", "Valle del Cauca"),
-            ("Barranquilla", "Atlántico"),
-            ("Cartagena", "Bolívar"),
-            ("Montería", "Córdoba"),
-            ("Sincelejo", "Sucre"),
-            ("Bucaramanga", "Santander"),
-            ("Pereira", "Risaralda"),
-            ("Manizales", "Caldas"),
-        ]
+    catalog_path = Path(__file__).resolve().parent / "catalogos/municipios_divipola_2025.json"
+    municipios = json.loads(catalog_path.read_text(encoding="utf-8"))["municipios"]
+    ciudades_existentes = CIUDAD.query.all()
+    corregida_bogota = False
+    for ciudad in ciudades_existentes:
+        if (
+            ciudad.nombre.casefold() == "bogotá"
+            and ciudad.departamento.casefold() == "cundinamarca"
+        ):
+            ciudad.departamento = "Bogotá, D.C."
+            corregida_bogota = True
+    claves_existentes = {
+        (ciudad.nombre.casefold(), ciudad.departamento.casefold())
+        for ciudad in ciudades_existentes
+    }
+    faltantes = [
+        municipio
+        for municipio in municipios
+        if (
+            municipio["nombre"].casefold(),
+            municipio["departamento"].casefold(),
+        )
+        not in claves_existentes
+    ]
+    if faltantes or corregida_bogota:
         db.session.add_all(
-            [CIUDAD(nombre=nombre, departamento=departamento) for nombre, departamento in ciudades]
+            [
+                CIUDAD(nombre=municipio["nombre"], departamento=municipio["departamento"])
+                for municipio in faltantes
+            ]
         )
         db.session.commit()
 

@@ -1,0 +1,4418 @@
+{
+  "fuente": "DANE DIVIPOLA MGN 2025",
+  "url": "https://portalgis.dane.gov.co/mparcgis/rest/services/Divipola/Serv_DIVIPOLA_MGN_2025/FeatureServer/317/query",
+  "municipios": [
+    {
+      "nombre": "Bogotá",
+      "departamento": "Bogotá, D.C."
+    },
+    {
+      "nombre": "Medellín",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Cali",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Barranquilla",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Cartagena",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Montería",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Sincelejo",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "Bucaramanga",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Pereira",
+      "departamento": "Risaralda"
+    },
+    {
+      "nombre": "Manizales",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Leticia",
+      "departamento": "Amazonas"
+    },
+    {
+      "nombre": "Puerto Nariño",
+      "departamento": "Amazonas"
+    },
+    {
+      "nombre": "Abejorral",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Abriaquí",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Alejandría",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Amagá",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Amalfi",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Andes",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Angelópolis",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Angostura",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Anorí",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Anzá",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Apartadó",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Arboletes",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Argelia",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Armenia",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Barbosa",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Bello",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Belmira",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Betania",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Betulia",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Briceño",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Buriticá",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Caicedo",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Caldas",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Campamento",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Caracolí",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Caramanta",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Carepa",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Carolina",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Caucasia",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Cañasgordas",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Chigorodó",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Cisneros",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Ciudad Bolívar",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Cocorná",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Concepción",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Concordia",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Copacabana",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Cáceres",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Dabeiba",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Donmatías",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Ebéjico",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "El Bagre",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "El Carmen de Viboral",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "El Santuario",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Entrerríos",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Envigado",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Fredonia",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Frontino",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Giraldo",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Girardota",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Granada",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Guadalupe",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Guarne",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Guatapé",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Gómez Plata",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Heliconia",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Hispania",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Itagüí",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Ituango",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Jardín",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Jericó",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "La Ceja",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "La Estrella",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "La Pintada",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "La Unión",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Liborina",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Maceo",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Marinilla",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Montebello",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Murindó",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Mutatá",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Nariño",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Nechí",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Necoclí",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Olaya",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Peque",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Peñol",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Pueblorrico",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Puerto Berrío",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Puerto Nare",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Puerto Triunfo",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Remedios",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Retiro",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Rionegro",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Sabanalarga",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Sabaneta",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Salgar",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "San Andrés de Cuerquía",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "San Carlos",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "San Francisco",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "San Jerónimo",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "San José de la Montaña",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "San Juan de Urabá",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "San Luis",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "San Pedro de los Milagros",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "San Pedro de Urabá",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "San Rafael",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "San Roque",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "San Vicente Ferrer",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Santa Bárbara",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Santa Fé de Antioquia",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Santa Rosa de Osos",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Santo Domingo",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Segovia",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Sonsón",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Sopetrán",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Tarazá",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Tarso",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Titiribí",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Toledo",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Turbo",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Támesis",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Uramita",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Urrao",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Valdivia",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Valparaíso",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Vegachí",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Venecia",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Vigía del Fuerte",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Yalí",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Yarumal",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Yolombó",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Yondó",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Zaragoza",
+      "departamento": "Antioquia"
+    },
+    {
+      "nombre": "Arauca",
+      "departamento": "Arauca"
+    },
+    {
+      "nombre": "Arauquita",
+      "departamento": "Arauca"
+    },
+    {
+      "nombre": "Cravo Norte",
+      "departamento": "Arauca"
+    },
+    {
+      "nombre": "Fortul",
+      "departamento": "Arauca"
+    },
+    {
+      "nombre": "Puerto Rondón",
+      "departamento": "Arauca"
+    },
+    {
+      "nombre": "Saravena",
+      "departamento": "Arauca"
+    },
+    {
+      "nombre": "Tame",
+      "departamento": "Arauca"
+    },
+    {
+      "nombre": "Providencia",
+      "departamento": "Archipiélago de San Andrés, Providencia y Santa Catalina"
+    },
+    {
+      "nombre": "Baranoa",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Campo de la Cruz",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Candelaria",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Galapa",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Juan de Acosta",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Luruaco",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Malambo",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Manatí",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Palmar de Varela",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Piojó",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Polonuevo",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Ponedera",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Puerto Colombia",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Repelón",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Sabanagrande",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Sabanalarga",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Santa Lucía",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Santo Tomás",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Soledad",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Suan",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Tubará",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Usiacurí",
+      "departamento": "Atlántico"
+    },
+    {
+      "nombre": "Achí",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Altos del Rosario",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Arenal",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Arjona",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Arroyohondo",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Barranco de Loba",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Calamar",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Cantagallo",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Cicuco",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Clemencia",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Córdoba",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "El Carmen de Bolívar",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "El Guamo",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "El Peñón",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Hatillo de Loba",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Magangué",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Mahates",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Margarita",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "María la Baja",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Montecristo",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Morales",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Norosí",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Pinillos",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Regidor",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Río Viejo",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "San Cristóbal",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "San Estanislao",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "San Fernando",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "San Jacinto",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "San Jacinto del Cauca",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "San Juan Nepomuceno",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "San Martín de Loba",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "San Pablo",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Santa Catalina",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Santa Cruz de Mompox",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Santa Rosa",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Santa Rosa del Sur",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Simití",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Soplaviento",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Talaigua Nuevo",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Tiquisio",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Turbaco",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Turbana",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Villanueva",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Zambrano",
+      "departamento": "Bolívar"
+    },
+    {
+      "nombre": "Almeida",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Aquitania",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Arcabuco",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Belén",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Berbeo",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Betéitiva",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Boavita",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Boyacá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Briceño",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Buenavista",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Busbanzá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Caldas",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Campohermoso",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Cerinza",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Chinavita",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Chiquinquirá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Chiscas",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Chita",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Chitaraque",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Chivatá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Chivor",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Chíquiza",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Ciénega",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Coper",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Corrales",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Covarachía",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Cubará",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Cucaita",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Cuítiva",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Cómbita",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Duitama",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "El Cocuy",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "El Espino",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Firavitoba",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Floresta",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Gachantivá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Garagoa",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Guacamayas",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Guateque",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Guayatá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Gámeza",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Güicán de la Sierra",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Iza",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Jenesano",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Jericó",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "La Capilla",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "La Uvita",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "La Victoria",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Labranzagrande",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Macanal",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Maripí",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Miraflores",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Mongua",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Monguí",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Moniquirá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Motavita",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Muzo",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Nobsa",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Nuevo Colón",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Oicatá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Otanche",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Pachavita",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Paipa",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Pajarito",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Panqueba",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Pauna",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Paya",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Paz de Río",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Pesca",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Pisba",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Puerto Boyacá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Páez",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Quípama",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Ramiriquí",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Rondón",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Ráquira",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Saboyá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Samacá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "San Eduardo",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "San José de Pare",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "San Luis de Gaceno",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "San Mateo",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "San Miguel de Sema",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "San Pablo de Borbur",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Santa María",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Santa Rosa de Viterbo",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Santa Sofía",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Santana",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Sativanorte",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Sativasur",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Siachoque",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Soatá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Socha",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Socotá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Sogamoso",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Somondoco",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Sora",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Soracá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Sotaquirá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Susacón",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Sutamarchán",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Sutatenza",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Sáchica",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Tasco",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Tenza",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Tibaná",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Tibasosa",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Tinjacá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Tipacoque",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Toca",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Togüí",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Tota",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Tunja",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Tununguá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Turmequé",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Tuta",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Tutazá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Tópaga",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Ventaquemada",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Villa de Leyva",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Viracachá",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Zetaquira",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Úmbita",
+      "departamento": "Boyacá"
+    },
+    {
+      "nombre": "Aguadas",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Anserma",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Aranzazu",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Belalcázar",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Chinchiná",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Filadelfia",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "La Dorada",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "La Merced",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Manzanares",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Marmato",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Marquetalia",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Marulanda",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Neira",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Norcasia",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Palestina",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Pensilvania",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Pácora",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Riosucio",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Risaralda",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Salamina",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Samaná",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "San José",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Supía",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Victoria",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Villamaría",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Viterbo",
+      "departamento": "Caldas"
+    },
+    {
+      "nombre": "Albania",
+      "departamento": "Caquetá"
+    },
+    {
+      "nombre": "Belén de los Andaquíes",
+      "departamento": "Caquetá"
+    },
+    {
+      "nombre": "Cartagena del Chairá",
+      "departamento": "Caquetá"
+    },
+    {
+      "nombre": "Curillo",
+      "departamento": "Caquetá"
+    },
+    {
+      "nombre": "El Doncello",
+      "departamento": "Caquetá"
+    },
+    {
+      "nombre": "El Paujíl",
+      "departamento": "Caquetá"
+    },
+    {
+      "nombre": "Florencia",
+      "departamento": "Caquetá"
+    },
+    {
+      "nombre": "La Montañita",
+      "departamento": "Caquetá"
+    },
+    {
+      "nombre": "Milán",
+      "departamento": "Caquetá"
+    },
+    {
+      "nombre": "Morelia",
+      "departamento": "Caquetá"
+    },
+    {
+      "nombre": "Puerto Rico",
+      "departamento": "Caquetá"
+    },
+    {
+      "nombre": "San José del Fragua",
+      "departamento": "Caquetá"
+    },
+    {
+      "nombre": "San Vicente del Caguán",
+      "departamento": "Caquetá"
+    },
+    {
+      "nombre": "Solano",
+      "departamento": "Caquetá"
+    },
+    {
+      "nombre": "Solita",
+      "departamento": "Caquetá"
+    },
+    {
+      "nombre": "Valparaíso",
+      "departamento": "Caquetá"
+    },
+    {
+      "nombre": "Aguazul",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "Chámeza",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "Hato Corozal",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "La Salina",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "Maní",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "Monterrey",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "Nunchía",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "Orocué",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "Paz de Ariporo",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "Pore",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "Recetor",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "Sabanalarga",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "San Luis de Palenque",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "Sácama",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "Tauramena",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "Trinidad",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "Támara",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "Villanueva",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "Yopal",
+      "departamento": "Casanare"
+    },
+    {
+      "nombre": "Almaguer",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Argelia",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Balboa",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Bolívar",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Buenos Aires",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Cajibío",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Caldono",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Caloto",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Corinto",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "El Tambo",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Florencia",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Guachené",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Guapi",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Inzá",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Jambaló",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "La Sierra",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "La Vega",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "López de Micay",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Mercaderes",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Miranda",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Morales",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Padilla",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Patía",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Piamonte",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Piendamó - Tunía",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Popayán",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Puerto Tejada",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Puracé",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Páez",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Rosas",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "San Sebastián",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Santa Rosa",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Santander de Quilichao",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Silvia",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Sotará Paispamba",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Sucre",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Suárez",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Timbiquí",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Timbío",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Toribío",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Totoró",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Villa Rica",
+      "departamento": "Cauca"
+    },
+    {
+      "nombre": "Aguachica",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "Agustín Codazzi",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "Astrea",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "Becerril",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "Bosconia",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "Chimichagua",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "Chiriguaná",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "Curumaní",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "El Copey",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "El Paso",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "Gamarra",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "González",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "La Gloria",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "La Jagua de Ibirico",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "La Paz",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "Manaure Balcón del Cesar",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "Pailitas",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "Pelaya",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "Pueblo Bello",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "Río de Oro",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "San Alberto",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "San Diego",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "San Martín",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "Tamalameque",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "Valledupar",
+      "departamento": "Cesar"
+    },
+    {
+      "nombre": "Acandí",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Alto Baudó",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Atrato",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Bagadó",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Bahía Solano",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Bajo Baudó",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Bojayá",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Carmen del Darién",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Condoto",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Cértegui",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "El Cantón del San Pablo",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "El Carmen de Atrato",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "El Litoral del San Juan",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Istmina",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Juradó",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Lloró",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Medio Atrato",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Medio Baudó",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Medio San Juan",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Nuevo Belén de Bajirá",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Nuquí",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Nóvita",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Quibdó",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Riosucio",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Río Iró",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Río Quito",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "San José del Palmar",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Sipí",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Tadó",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Unguía",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Unión Panamericana",
+      "departamento": "Chocó"
+    },
+    {
+      "nombre": "Agua de Dios",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Albán",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Anapoima",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Anolaima",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Apulo",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Arbeláez",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Beltrán",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Bituima",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Bojacá",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Cabrera",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Cachipay",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Cajicá",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Caparrapí",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Carmen de Carupa",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Chaguaní",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Chipaque",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Choachí",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Chocontá",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Chía",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Cogua",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Cota",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Cucunubá",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Cáqueza",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "El Colegio",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "El Peñón",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "El Rosal",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Facatativá",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Fosca",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Funza",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Fusagasugá",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Fómeque",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Fúquene",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Gachalá",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Gachancipá",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Gachetá",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Gama",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Girardot",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Granada",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Guachetá",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Guaduas",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Guasca",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Guataquí",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Guatavita",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Guayabal de Síquima",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Guayabetal",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Gutiérrez",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Jerusalén",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Junín",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "La Calera",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "La Mesa",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "La Palma",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "La Peña",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "La Vega",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Lenguazaque",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Machetá",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Madrid",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Manta",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Medina",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Mosquera",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Nariño",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Nemocón",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Nilo",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Nimaima",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Nocaima",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Pacho",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Paime",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Pandi",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Paratebueno",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Pasca",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Puerto Salgar",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Pulí",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Quebradanegra",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Quetame",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Quipile",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Ricaurte",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "San Antonio del Tequendama",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "San Bernardo",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "San Cayetano",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "San Francisco",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "San Juan de Rioseco",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Sasaima",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Sesquilé",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Sibaté",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Silvania",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Simijaca",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Soacha",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Sopó",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Subachoque",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Suesca",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Supatá",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Susa",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Sutatausa",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Tabio",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Tausa",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Tena",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Tenjo",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Tibacuy",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Tibirita",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Tocaima",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Tocancipá",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Topaipí",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Ubalá",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Ubaque",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Une",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Venecia",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Vergara",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Vianí",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Villa de San Diego de Ubaté",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Villagómez",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Villapinzón",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Villeta",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Viotá",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Yacopí",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Zipacón",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Zipaquirá",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Útica",
+      "departamento": "Cundinamarca"
+    },
+    {
+      "nombre": "Ayapel",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Buenavista",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Canalete",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Cereté",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Chimá",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Chinú",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Ciénaga de Oro",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Cotorra",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "La Apartada",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Lorica",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Los Córdobas",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Momil",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Montelíbano",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Moñitos",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Planeta Rica",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Pueblo Nuevo",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Puerto Escondido",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Puerto Libertador",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Purísima de la Concepción",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Sahagún",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "San Andrés de Sotavento",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "San Antero",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "San Bernardo del Viento",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "San Carlos",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "San José de Uré",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "San Pelayo",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Tierralta",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Tuchín",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Valencia",
+      "departamento": "Córdoba"
+    },
+    {
+      "nombre": "Barrancominas",
+      "departamento": "Guainía"
+    },
+    {
+      "nombre": "Inírida",
+      "departamento": "Guainía"
+    },
+    {
+      "nombre": "Calamar",
+      "departamento": "Guaviare"
+    },
+    {
+      "nombre": "El Retorno",
+      "departamento": "Guaviare"
+    },
+    {
+      "nombre": "Miraflores",
+      "departamento": "Guaviare"
+    },
+    {
+      "nombre": "San José del Guaviare",
+      "departamento": "Guaviare"
+    },
+    {
+      "nombre": "Acevedo",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Agrado",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Aipe",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Algeciras",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Altamira",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Baraya",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Campoalegre",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Colombia",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Elías",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Garzón",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Gigante",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Guadalupe",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Hobo",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Isnos",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "La Argentina",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "La Plata",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Neiva",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Nátaga",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Oporapa",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Paicol",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Palermo",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Palestina",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Pital",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Pitalito",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Rivera",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Saladoblanco",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "San Agustín",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Santa María",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Suaza",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Tarqui",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Tello",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Teruel",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Tesalia",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Timaná",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Villavieja",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Yaguará",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Íquira",
+      "departamento": "Huila"
+    },
+    {
+      "nombre": "Albania",
+      "departamento": "La Guajira"
+    },
+    {
+      "nombre": "Barrancas",
+      "departamento": "La Guajira"
+    },
+    {
+      "nombre": "Dibulla",
+      "departamento": "La Guajira"
+    },
+    {
+      "nombre": "Distracción",
+      "departamento": "La Guajira"
+    },
+    {
+      "nombre": "El Molino",
+      "departamento": "La Guajira"
+    },
+    {
+      "nombre": "Fonseca",
+      "departamento": "La Guajira"
+    },
+    {
+      "nombre": "Hatonuevo",
+      "departamento": "La Guajira"
+    },
+    {
+      "nombre": "La Jagua del Pilar",
+      "departamento": "La Guajira"
+    },
+    {
+      "nombre": "Maicao",
+      "departamento": "La Guajira"
+    },
+    {
+      "nombre": "Manaure",
+      "departamento": "La Guajira"
+    },
+    {
+      "nombre": "Riohacha",
+      "departamento": "La Guajira"
+    },
+    {
+      "nombre": "San Juan del Cesar",
+      "departamento": "La Guajira"
+    },
+    {
+      "nombre": "Uribia",
+      "departamento": "La Guajira"
+    },
+    {
+      "nombre": "Urumita",
+      "departamento": "La Guajira"
+    },
+    {
+      "nombre": "Villanueva",
+      "departamento": "La Guajira"
+    },
+    {
+      "nombre": "Algarrobo",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Aracataca",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Ariguaní",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Cerro de San Antonio",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Chivolo",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Ciénaga",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Concordia",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "El Banco",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "El Piñón",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "El Retén",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Fundación",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Guamal",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Nueva Granada",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Pedraza",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Pijiño del Carmen",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Pivijay",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Plato",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Puebloviejo",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Remolino",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Sabanas de San Ángel",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Salamina",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "San Sebastián de Buenavista",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "San Zenón",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Santa Ana",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Santa Bárbara de Pinto",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Santa Marta",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Sitionuevo",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Tenerife",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Zapayán",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Zona Bananera",
+      "departamento": "Magdalena"
+    },
+    {
+      "nombre": "Acacías",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Barranca de Upía",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Cabuyaro",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Castilla la Nueva",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Cubarral",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Cumaral",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "El Calvario",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "El Castillo",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "El Dorado",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Fuente de Oro",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Granada",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Guamal",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "La Macarena",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Lejanías",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Mapiripán",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Mesetas",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Puerto Concordia",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Puerto Gaitán",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Puerto Lleras",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Puerto López",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Puerto Rico",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Restrepo",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "San Carlos de Guaroa",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "San Juan de Arama",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "San Juanito",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "San Martín",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Uribe",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Villavicencio",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Vistahermosa",
+      "departamento": "Meta"
+    },
+    {
+      "nombre": "Albán",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Aldana",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Ancuya",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Arboleda",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Barbacoas",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Belén",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Buesaco",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Chachagüí",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Colón",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Consacá",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Contadero",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Cuaspud Carlosama",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Cumbal",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Cumbitara",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Córdoba",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "El Charco",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "El Peñol",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "El Rosario",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "El Tablón de Gómez",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "El Tambo",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Francisco Pizarro",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Funes",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Guachucal",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Guaitarilla",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Gualmatán",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Iles",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Imués",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Ipiales",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "La Cruz",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "La Florida",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "La Llanada",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "La Tola",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "La Unión",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Leiva",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Linares",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Los Andes",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Magüí",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Mallama",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Mosquera",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Nariño",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Olaya Herrera",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Ospina",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Pasto",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Policarpa",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Potosí",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Providencia",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Puerres",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Pupiales",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Ricaurte",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Roberto Payán",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Samaniego",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "San Andrés de Tumaco",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "San Bernardo",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "San Lorenzo",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "San Pablo",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "San Pedro de Cartago",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Sandoná",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Santa Bárbara",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Santacruz",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Sapuyes",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Taminango",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Tangua",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Túquerres",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Yacuanquer",
+      "departamento": "Nariño"
+    },
+    {
+      "nombre": "Arboledas",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Bochalema",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Bucarasica",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Chinácota",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Chitagá",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Convención",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Cucutilla",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Cáchira",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Cácota",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Durania",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "El Carmen",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "El Tarra",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "El Zulia",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Gramalote",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Hacarí",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Herrán",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "La Esperanza",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "La Playa",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Labateca",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Los Patios",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Lourdes",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Mutiscua",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Ocaña",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Pamplona",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Pamplonita",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Puerto Santander",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Ragonvalia",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Salazar",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "San Calixto",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "San Cayetano",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "San José de Cúcuta",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Santiago",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Sardinata",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Silos",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Teorama",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Tibú",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Toledo",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Villa Caro",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Villa del Rosario",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Ábrego",
+      "departamento": "Norte de Santander"
+    },
+    {
+      "nombre": "Colón",
+      "departamento": "Putumayo"
+    },
+    {
+      "nombre": "Mocoa",
+      "departamento": "Putumayo"
+    },
+    {
+      "nombre": "Orito",
+      "departamento": "Putumayo"
+    },
+    {
+      "nombre": "Puerto Asís",
+      "departamento": "Putumayo"
+    },
+    {
+      "nombre": "Puerto Caicedo",
+      "departamento": "Putumayo"
+    },
+    {
+      "nombre": "Puerto Guzmán",
+      "departamento": "Putumayo"
+    },
+    {
+      "nombre": "Puerto Leguízamo",
+      "departamento": "Putumayo"
+    },
+    {
+      "nombre": "San Francisco",
+      "departamento": "Putumayo"
+    },
+    {
+      "nombre": "San Miguel",
+      "departamento": "Putumayo"
+    },
+    {
+      "nombre": "Santiago",
+      "departamento": "Putumayo"
+    },
+    {
+      "nombre": "Sibundoy",
+      "departamento": "Putumayo"
+    },
+    {
+      "nombre": "Valle del Guamuez",
+      "departamento": "Putumayo"
+    },
+    {
+      "nombre": "Villagarzón",
+      "departamento": "Putumayo"
+    },
+    {
+      "nombre": "Armenia",
+      "departamento": "Quindío"
+    },
+    {
+      "nombre": "Buenavista",
+      "departamento": "Quindío"
+    },
+    {
+      "nombre": "Calarcá",
+      "departamento": "Quindío"
+    },
+    {
+      "nombre": "Circasia",
+      "departamento": "Quindío"
+    },
+    {
+      "nombre": "Córdoba",
+      "departamento": "Quindío"
+    },
+    {
+      "nombre": "Filandia",
+      "departamento": "Quindío"
+    },
+    {
+      "nombre": "Génova",
+      "departamento": "Quindío"
+    },
+    {
+      "nombre": "La Tebaida",
+      "departamento": "Quindío"
+    },
+    {
+      "nombre": "Montenegro",
+      "departamento": "Quindío"
+    },
+    {
+      "nombre": "Pijao",
+      "departamento": "Quindío"
+    },
+    {
+      "nombre": "Quimbaya",
+      "departamento": "Quindío"
+    },
+    {
+      "nombre": "Salento",
+      "departamento": "Quindío"
+    },
+    {
+      "nombre": "Apía",
+      "departamento": "Risaralda"
+    },
+    {
+      "nombre": "Balboa",
+      "departamento": "Risaralda"
+    },
+    {
+      "nombre": "Belén de Umbría",
+      "departamento": "Risaralda"
+    },
+    {
+      "nombre": "Dosquebradas",
+      "departamento": "Risaralda"
+    },
+    {
+      "nombre": "Guática",
+      "departamento": "Risaralda"
+    },
+    {
+      "nombre": "La Celia",
+      "departamento": "Risaralda"
+    },
+    {
+      "nombre": "La Virginia",
+      "departamento": "Risaralda"
+    },
+    {
+      "nombre": "Marsella",
+      "departamento": "Risaralda"
+    },
+    {
+      "nombre": "Mistrató",
+      "departamento": "Risaralda"
+    },
+    {
+      "nombre": "Pueblo Rico",
+      "departamento": "Risaralda"
+    },
+    {
+      "nombre": "Quinchía",
+      "departamento": "Risaralda"
+    },
+    {
+      "nombre": "Santa Rosa de Cabal",
+      "departamento": "Risaralda"
+    },
+    {
+      "nombre": "Santuario",
+      "departamento": "Risaralda"
+    },
+    {
+      "nombre": "Aguada",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Albania",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Aratoca",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Barbosa",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Barichara",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Barrancabermeja",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Betulia",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Bolívar",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Cabrera",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "California",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Capitanejo",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Carcasí",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Cepitá",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Cerrito",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Charalá",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Charta",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Chima",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Chipatá",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Cimitarra",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Concepción",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Confines",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Contratación",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Coromoro",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Curití",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "El Carmen de Chucurí",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "El Guacamayo",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "El Peñón",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "El Playón",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Encino",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Enciso",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Floridablanca",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Florián",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Galán",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Girón",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Guaca",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Guadalupe",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Guapotá",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Guavatá",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Gámbita",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Güepsa",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Hato",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Jesús María",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Jordán",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "La Belleza",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "La Paz",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Landázuri",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Lebrija",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Los Santos",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Macaravita",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Matanza",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Mogotes",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Molagavita",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Málaga",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Ocamonte",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Oiba",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Onzaga",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Palmar",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Palmas del Socorro",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Piedecuesta",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Pinchote",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Puente Nacional",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Puerto Parra",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Puerto Wilches",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Páramo",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Rionegro",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Sabana de Torres",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "San Andrés",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "San Benito",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "San Gil",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "San Joaquín",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "San José de Miranda",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "San Miguel",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "San Vicente de Chucurí",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Santa Bárbara",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Santa Helena del Opón",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Simacota",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Socorro",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Suaita",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Sucre",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Suratá",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Tona",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Valle de San José",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Vetas",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Villanueva",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Vélez",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Zapatoca",
+      "departamento": "Santander"
+    },
+    {
+      "nombre": "Buenavista",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "Caimito",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "Chalán",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "Colosó",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "Corozal",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "Coveñas",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "El Roble",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "Galeras",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "Guaranda",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "La Unión",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "Los Palmitos",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "Majagual",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "Morroa",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "Ovejas",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "Palmito",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "Sampués",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "San Benito Abad",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "San José de Toluviejo",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "San Juan de Betulia",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "San Luis de Sincé",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "San Marcos",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "San Onofre",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "San Pedro",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "Santiago de Tolú",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "Sucre",
+      "departamento": "Sucre"
+    },
+    {
+      "nombre": "Alpujarra",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Alvarado",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Ambalema",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Anzoátegui",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Armero",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Ataco",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Cajamarca",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Carmen de Apicalá",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Casabianca",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Chaparral",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Coello",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Coyaima",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Cunday",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Dolores",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Espinal",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Falan",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Flandes",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Fresno",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Guamo",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Herveo",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Honda",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Ibagué",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Icononzo",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Lérida",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Líbano",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Melgar",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Murillo",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Natagaima",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Ortega",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Palocabildo",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Piedras",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Planadas",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Prado",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Purificación",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Rioblanco",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Roncesvalles",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Rovira",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Saldaña",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "San Antonio",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "San Luis",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "San Sebastián de Mariquita",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Santa Isabel",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Suárez",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Valle de San Juan",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Venadillo",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Villahermosa",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Villarrica",
+      "departamento": "Tolima"
+    },
+    {
+      "nombre": "Alcalá",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Andalucía",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Ansermanuevo",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Argelia",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Bolívar",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Buenaventura",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Bugalagrande",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Caicedonia",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Calima",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Candelaria",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Cartago",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Dagua",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "El Cairo",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "El Cerrito",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "El Dovio",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "El Águila",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Florida",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Ginebra",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Guacarí",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Guadalajara de Buga",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Jamundí",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "La Cumbre",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "La Unión",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "La Victoria",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Obando",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Palmira",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Pradera",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Restrepo",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Riofrío",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Roldanillo",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "San Pedro",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Sevilla",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Toro",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Trujillo",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Tuluá",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Ulloa",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Versalles",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Vijes",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Yotoco",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Yumbo",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Zarzal",
+      "departamento": "Valle del Cauca"
+    },
+    {
+      "nombre": "Carurú",
+      "departamento": "Vaupés"
+    },
+    {
+      "nombre": "Mitú",
+      "departamento": "Vaupés"
+    },
+    {
+      "nombre": "Taraira",
+      "departamento": "Vaupés"
+    },
+    {
+      "nombre": "Cumaribo",
+      "departamento": "Vichada"
+    },
+    {
+      "nombre": "La Primavera",
+      "departamento": "Vichada"
+    },
+    {
+      "nombre": "Puerto Carreño",
+      "departamento": "Vichada"
+    },
+    {
+      "nombre": "Santa Rosalía",
+      "departamento": "Vichada"
+    }
+  ]
+}
