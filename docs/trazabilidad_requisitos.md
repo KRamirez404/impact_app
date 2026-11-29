@@ -54,6 +54,12 @@ El alcance adicional procede de `anteproyecto.txt`; no modifica silenciosamente 
   `test_wompi_extra.py`. Flutter: **95 pruebas aprobadas**. No se verificó en
   PostgreSQL ni en dispositivo.
 
+### Cierre RNF-01 — 28/11/2026
+
+- Registro verificado: la contraseña se persiste como hash bcrypt y la respuesta
+  no expone ni la contraseña ni el hash. Pruebas dirigidas de perfil y autenticación:
+  **56 aprobadas en SQLite** (`test_profile.py`, `test_auth.py`).
+
 ### Avance de cierre — 29/10/2026
 
 - **Etapa 8, privacidad y acceso:** el listado público solo expone campañas
@@ -93,7 +99,7 @@ El alcance adicional procede de `anteproyecto.txt`; no modifica silenciosamente 
 | RF-10 Registro de donaciones en especie | Seleccionar categoría (alimentos, ropa o medicamentos), monto estimado, descripción y punto de recolección asociado a la campaña; la donación queda documentada con categoría y punto de entrega. | CP-RF-10 | Implementado: categoría, monto estimado, punto de recolección y descripción en diálogo físico y backend. | Completado y probado; tarea de Orca `task_02e6c702640b` | 3 |
 | RF-11 Informe financiero y notificación | El organizador carga el informe financiero, se valida el formato MIME, queda disponible en la app y se envía correo a los donantes aportantes. | CP-RF-11 | Implementado: modelo INFORME_FINANCIERO, validación MIME (PDF/DOCX), autorización a donantes aportantes/organizador/soporte, protección de descargas, outbox NOTIFICACION_EMAIL idempotente y visualización/carga en Flutter. | Completado y probado; tarea Orca task_0ba7050bd744 (RF-11) y suites pytest/Flutter | 4 / 8 |
 | RF-12 Enlaces externos de verificación y trazabilidad | Mostrar en el detalle de la campaña aportada enlaces directos a las redes sociales del organizador para verificar externamente avances y gestión; no exige seguimiento interno continuo. | CP-RF-12 | Implementado: enlaces sociales en perfil de organizador y visualización interactiva en detalle de campaña (InfoTab). | Completado y probado; tarea de Orca `task_016360b06e4a` | 4 / cierre |
-| RNF-01 Seguridad de credenciales (Ley 1273/2009) | Registro persiste hash bcrypt, nunca contraseña original; respuesta API no expone hash ni contraseña. | CP-RNF-01 | Presente; verificar explícitamente persistencia/exposición. | Pendiente | 2 |
+| RNF-01 Seguridad de credenciales (Ley 1273/2009) | Registro persiste hash bcrypt, nunca contraseña original; respuesta API no expone hash ni contraseña. | CP-RNF-01 | Implementado: `hash_password()` usa bcrypt; `USUARIO.to_dict()` excluye contraseña y hash. | Completado; `test_profile.py` y `test_auth.py`: 56 aprobadas en SQLite (28/11/2026). | 2 |
 | RNF-02 Trazabilidad y Auditoría | Creación, aprobación y cambio bancario registran fecha/usuario/IP; eventos no se alteran silenciosamente; operación fallida no deja cambio confirmado ficticio. | CP-RNF-02 | Parcial: auditoría persistente, no inmutable. | Pendiente estrategia de etapa 7 | 7 |
 | RNF-03 Privacidad y Tratamiento de Datos (Ley 1581/2012) | Perfil editable; supresión anonimiza datos; token anterior deja de operar; identidad y comprobantes no son públicos. | CP-RNF-03 | Parcial: anonimización presente, acceso/sesiones pendientes. | Pendiente | 2 / 8 |
 | RNF-04 Arquitectura y Compatibilidad | API Flask intercambia JSON con Flutter; APK instalado en Android ejecuta flujos críticos contra backend. | CP-RNF-04 | API/capas/proyecto Android presentes; APK y dispositivos no acreditados. | Pendiente | 5 / cierre |
