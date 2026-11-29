@@ -35,6 +35,14 @@ El alcance adicional procede de `anteproyecto.txt`; no modifica silenciosamente 
   a la base activa ni se comprobó el flujo en un dispositivo. La contabilización
   de transferencias reales no se habilitó.
 
+### Cierre RF-05 — 28/11/2026
+
+- CP-RF-05 verificado en SQLite: `impactapp_backend/tests/test_campaign_visibility.py`,
+  **33 pruebas aprobadas**. El endpoint crea campañas en `en_verificacion`; el
+  listado público excluye estados privados y el detalle de campañas pendientes
+  solo es accesible para el creador y soporte. No se ejecutó PostgreSQL para esta
+  verificación.
+
 ### Avance de cierre — 29/10/2026
 
 - **Etapa 8, privacidad y acceso:** el listado público solo expone campañas
@@ -66,7 +74,7 @@ El alcance adicional procede de `anteproyecto.txt`; no modifica silenciosamente 
 | RF-02 Autenticación (Login) | Credenciales válidas generan JWT temporal; incorrectas no generan sesión y muestran error. | CP-RF-02 | Presente; tests backend existentes. | Pendiente ejecución frontend/backend | 2 / cierre |
 | RF-03 Perfil de usuario (Consulta y edición) | Editar nombre, teléfono y ciudad; guardar, consultar y recuperar los datos tras una nueva sesión. | CP-RF-03 | Parcial: ciudad ausente. | Pendiente | 2 |
 | RF-04 Autorización y control de acceso por roles | Donante aporta/consulta; organizador administra sus campañas y avances; soporte revisa campañas/gestiona usuarios; peticiones autenticadas sin permiso reciben 403. | CP-RF-04 | Implementado: endpoints de soporte para listar, bloquear y desbloquear usuarios, invalidación de sesiones (token_version), auditoría y panel en Flutter. | Completado y probado; tareas Orca `task_b9796520c4bb` (RF-04) y suites pytest/Flutter | 6 / 8 |
-| RF-05 Creación de campañas | Crear con datos/meta/fecha válidos; estado pendiente; visitante y donante no consultan una campaña pendiente; creador y soporte sí. | CP-RF-05 | Parcial: pendiente visible por API pública. | Pendiente | 6 / 8 |
+| RF-05 Creación de campañas | Crear con datos/meta/fecha válidos; estado pendiente; visitante y donante no consultan una campaña pendiente; creador y soporte sí. | CP-RF-05 | Implementado: creación en `en_verificacion`; listado y detalle respetan visibilidad por estado y rol. | Completado; `test_campaign_visibility.py`: 33 aprobadas en SQLite (28/11/2026). PostgreSQL no ejecutado. | 6 / 8 |
 | RF-06 Edición y administración de campañas | Creador edita datos permitidos; cuenta verificada protegida; eliminación rechazada con donaciones procesadas; otro organizador recibe 403. | CP-RF-06 | Implementado: formulario de edición, actualización descriptiva en tiempo real, bloqueo de cuenta verificada y validación de autoría. | Completado y probado; tareas `task_302c5fed6c2c` (RF-06) y suites backend/Flutter | 6 |
 | RF-07 Búsqueda y filtrado de campañas | Buscar y filtrar campañas por ciudad, categoría o tipo de ayuda solicitada; el listado se actualiza de acuerdo con los filtros aplicados. | CP-RF-07 | Implementado: filtros de ciudad, categoría y tipo de ayuda. | Completado y probado; tarea de Orca `task_58bd9bebcc1a` | 4 |
 | RF-08 Validación de identidad y estado de verificación | Soporte revisa pendientes/documentos; económica sin documento no se aprueba; aprobación habilita publicación/aportes; rechazo no los habilita. | CP-RF-08 | Parcial: panel presente; revisión documental/acceso pendientes. | Pendiente | 6 / 8 |
